@@ -7,7 +7,6 @@ const connectDB = require("./config/db");
 const { connectRabbitMQ } = require("./rabbitmq/connection");
 const startConsumer = require("./rabbitmq/consumer");
 
-const authRoutes = require("./routes/authRoutes");
 const riderRoutes = require("./routes/riderRoutes");
 const deliveryRoutes = require("./routes/deliveryRoutes");
 
@@ -23,7 +22,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-app.use("/api/riders/auth", authRoutes);
 app.use("/api/riders", riderRoutes);
 app.use("/api/deliveries", deliveryRoutes);
 
